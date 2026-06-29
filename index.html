@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samantha Rukwaro | Research Analyst & Data Specialist</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0D1117;
+      --surface:  #161B22;
+      --border:   #21262D;
+      --teal:     #2DD4BF;
+      --teal-dim: #14B8A6;
+      --text:     #E6EDF3;
+      --muted:    #8B949E;
+      --tag-bg:   #1C2A2E;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2.5rem;
+      background: rgba(13,17,23,0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      color: var(--teal);
+      letter-spacing: 0.05em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--teal); }
+
+    /* SECTIONS */
+    section { padding: 6rem 2.5rem; max-width: 900px; margin: 0 auto; }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding-top: 5rem;
+    }
+    .hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--teal);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .hero-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+    .hero-name span { color: var(--teal); }
+    .hero-tagline {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+    .btn {
+      padding: 0.7rem 1.6rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--teal);
+      color: #0D1117;
+    }
+    .btn-primary:hover { background: var(--teal-dim); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--teal);
+      border: 1px solid var(--teal);
+    }
+    .btn-outline:hover { background: rgba(45,212,191,0.08); transform: translateY(-1px); }
+
+    /* SECTION TITLES */
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--teal);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      color: var(--text);
+      margin-bottom: 2.5rem;
+    }
+    .divider {
+      width: 40px; height: 2px;
+      background: var(--teal);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; line-height: 1.8; }
+    .about-text p strong { color: var(--text); }
+    .about-stats {
+      display: flex; flex-direction: column; gap: 1.2rem;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.2rem 1.4rem;
+    }
+    .stat-number {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      color: var(--teal);
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem; }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+    }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.4rem;
+      transition: border-color 0.2s;
+    }
+    .skill-card:hover { border-color: var(--teal); }
+    .skill-card-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.8rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      background: var(--tag-bg);
+      color: var(--muted);
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    /* PROJECTS */
+    .projects-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.8rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .project-card:hover { border-color: var(--teal); transform: translateX(4px); }
+    .project-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 0.7rem; }
+    .project-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+    .project-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--teal);
+      text-decoration: none;
+      white-space: nowrap;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+    }
+    .project-link:hover { opacity: 1; }
+    .project-desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.7; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    /* EXPERIENCE */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 1px; background: var(--border);
+    }
+    .timeline-item {
+      position: relative;
+      padding-bottom: 2.5rem;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute; left: -2.3rem; top: 6px;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+      border: 2px solid var(--bg);
+    }
+    .timeline-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--teal);
+      margin-bottom: 0.3rem;
+      letter-spacing: 0.05em;
+    }
+    .timeline-role {
+      font-weight: 600;
+      color: var(--text);
+      font-size: 1rem;
+      margin-bottom: 0.1rem;
+    }
+    .timeline-org { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.6rem; }
+    .timeline-desc { color: var(--muted); font-size: 0.875rem; line-height: 1.7; }
+
+    /* CONTACT */
+    #contact { text-align: center; }
+    .contact-links {
+      display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+    .contact-link {
+      display: flex; align-items: center; gap: 0.5rem;
+      color: var(--muted); text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.6rem 1.2rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    .contact-link:hover { color: var(--teal); border-color: var(--teal); }
+    .contact-link svg { width: 16px; height: 16px; }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.2rem; }
+      .nav-links { gap: 1.2rem; }
+      section { padding: 4rem 1.2rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-name { font-size: 2.4rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">samantha.rk</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <p class="hero-eyebrow">// Research · Data · Strategy</p>
+    <h1 class="hero-name">Samantha<br /><span>Rukwaro.</span></h1>
+    <p class="hero-tagline">
+      Research Analyst & Data Specialist based in Nairobi, Kenya.
+      I turn messy data and complex research questions into clear evidence that drives decisions.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View My Work</a>
+      <a href="https://linkedin.com/in/samantha-rukwaro-78912b365" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">01 — About</p>
+    <h2 class="section-title">Who I Am</h2>
+    <div class="divider"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a <strong>Research Assistant at Borasoft Limited</strong>, a Nairobi-based research and management consultancy, where I work across bid preparation, project coordination, data collection, and document production for clients across Kenya and the region.</p>
+        <p>I hold a <strong>BSc in Economics & Statistics (Second Class Upper)</strong> from the University of Nairobi, and a Data Analysis Certificate covering SPSS, Stata, Excel, Power BI, Tableau, and SQL.</p>
+        <p>My career sits at the intersection of <strong>data analytics, M&E, and strategy consulting</strong>, with a particular focus on development and public sector clients. I'm also a participant in the <strong>Aspire Leaders Program</strong> (Harvard-affiliated) and building a Kenyan running apparel brand, <strong>254 Sports</strong>, on the side.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-number">47</div>
+          <div class="stat-label">Counties covered in the State of Media Survey 2025</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">3,743</div>
+          <div class="stat-label">Survey respondents coordinated & analysed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">64K+</div>
+          <div class="stat-label">Rows in customer churn dataset analysed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">6+</div>
+          <div class="stat-label">Tenders & bids prepared for regional clients</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label">02 — Skills</p>
+    <h2 class="section-title">Tools & Technologies</h2>
+    <div class="divider"></div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-card-title">Data Analysis</div>
+        <div class="skill-tags">
+          <span class="tag">SPSS</span>
+          <span class="tag">Stata</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Excel</span>
+          <span class="tag">Python</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Visualization & BI</div>
+        <div class="skill-tags">
+          <span class="tag">Power BI</span>
+          <span class="tag">Tableau</span>
+          <span class="tag">DAX</span>
+          <span class="tag">Power Query</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Research & M&E</div>
+        <div class="skill-tags">
+          <span class="tag">Survey Design</span>
+          <span class="tag">KoboToolbox</span>
+          <span class="tag">Quant Analysis</span>
+          <span class="tag">Qual Analysis</span>
+          <span class="tag">Report Writing</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Consulting & Projects</div>
+        <div class="skill-tags">
+          <span class="tag">Bid Preparation</span>
+          <span class="tag">Tender Writing</span>
+          <span class="tag">Stakeholder Mapping</span>
+          <span class="tag">Data Collection</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Dev Tools</div>
+        <div class="skill-tags">
+          <span class="tag">Git</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">Jupyter</span>
+          <span class="tag">Google Workspace</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-label">03 — Projects</p>
+    <h2 class="section-title">Featured Work</h2>
+    <div class="divider"></div>
+    <div class="projects-list">
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-title">Business Sales Performance Analytics</div>
+          <a href="https://github.com/SamanthaRukwaro/FUTURE_DS_01" target="_blank" class="project-link">GitHub ↗</a>
+        </div>
+        <p class="project-desc">Built an end-to-end Power BI dashboard using the Superstore dataset for Future Interns Data Science Programme. Covered sales trends, regional performance breakdowns, product-level KPI tracking, and time intelligence using DAX.</p>
+        <div class="project-tags">
+          <span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Data Modeling</span><span class="tag">Excel</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-title">Customer Retention & Churn Analysis</div>
+          <a href="https://github.com/SamanthaRukwaro/FUTURE_DS_02" target="_blank" class="project-link">GitHub ↗</a>
+        </div>
+        <p class="project-desc">Analysed a 64,000-row Kaggle dataset to identify churn patterns, customer segments, and retention risk factors. Delivered visualised insights with actionable recommendations for reducing customer attrition.</p>
+        <div class="project-tags">
+          <span class="tag">Power BI</span><span class="tag">Data Cleaning</span><span class="tag">EDA</span><span class="tag">Segmentation</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-title">State of Media Survey 2025</div>
+          <span class="project-link">Borasoft / Media Council of Kenya</span>
+        </div>
+        <p class="project-desc">Coordinated a national survey covering all 47 counties with 3,743 respondents, commissioned by the Media Council of Kenya. Managed data collection, cleaning, and preparation for Power BI visualisation and client reporting.</p>
+        <div class="project-tags">
+          <span class="tag">Survey Coordination</span><span class="tag">Data Cleaning</span><span class="tag">Power BI</span><span class="tag">SPSS</span><span class="tag">Report Writing</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-title">AWWDA Customer Satisfaction Survey</div>
+          <span class="project-link">Borasoft — Active Project</span>
+        </div>
+        <p class="project-desc">Developed full tender response for a regional water authority's customer satisfaction survey (Ref: AWWDA/704/RFQ/0040/2025-26), including research methodology, data collection plan, team CVs, and a detailed Gantt chart work plan.</p>
+        <div class="project-tags">
+          <span class="tag">Research Design</span><span class="tag">Methodology</span><span class="tag">Tender Writing</span><span class="tag">Project Planning</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-label">04 — Experience</p>
+    <h2 class="section-title">Where I've Worked</h2>
+    <div class="divider"></div>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-date">2024 — Present</div>
+        <div class="timeline-role">Research Assistant</div>
+        <div class="timeline-org">Borasoft Limited · Nairobi, Kenya</div>
+        <div class="timeline-desc">Bid and tender preparation, project coordination, data collection and analysis, and document production for clients across Kenya and the East Africa region. Projects span public sector, development, and regulatory clients.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">2026</div>
+        <div class="timeline-role">Data Science & Analytics Intern</div>
+        <div class="timeline-org">Future Interns · Remote</div>
+        <div class="timeline-desc">Completed two end-to-end data projects: a sales performance Power BI dashboard (Superstore dataset) and a customer churn analysis on a 64K-row dataset. Delivered GitHub repositories and documented findings.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">2023</div>
+        <div class="timeline-role">Finance Intern</div>
+        <div class="timeline-org">KCB Group · Nairobi, Kenya</div>
+        <div class="timeline-desc">Supported finance operations at one of Kenya's leading commercial banks, gaining hands-on exposure to financial reporting and data workflows.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">2022</div>
+        <div class="timeline-role">Finance Attaché</div>
+        <div class="timeline-org">Laikipia County Government · Nyahururu, Kenya</div>
+        <div class="timeline-desc">Attached to the county finance department, supporting budget tracking and financial documentation for county government operations.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">2021 — 2024</div>
+        <div class="timeline-role">BSc Economics & Statistics</div>
+        <div class="timeline-org">University of Nairobi · Second Class Upper Division</div>
+        <div class="timeline-desc">Graduated with a Second Class Upper Division. Core studies in econometrics, statistical modelling, research methods, and applied economics.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">05 — Contact</p>
+    <h2 class="section-title">Let's Work Together</h2>
+    <div class="divider" style="margin: 0 auto 2rem;"></div>
+    <p style="color: var(--muted); max-width: 480px; margin: 0 auto 1rem; line-height: 1.8;">
+      Open to research, data analytics, M&E, and consulting opportunities across Kenya and the region. Feel free to reach out.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:your.email@gmail.com" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        Email Me
+      </a>
+      <a href="https://linkedin.com/in/samantha-rukwaro-78912b365" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/SamanthaRukwaro" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        GitHub
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>Built by Samantha Rukwaro · Nairobi, Kenya · 2026</p>
+  </footer>
+
+</body>
+</html>
